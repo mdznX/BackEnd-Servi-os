@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model AreaComum {
+  id                    Int       @id @default(autoincrement())
+  area_comum_nome       String    @db.VarChar(160)
+  area_comum_descricao  String?   @db.Text
+  area_comum_capacidade Int
+  area_comum_status     Int       @default(1) @db.TinyInt
+  reservas              Reserva[]
+
+  @@map("area_comum")
+}
+
+model Reserva {
+  id                     Int       @id @default(autoincrement())
+  area_comum_id          Int
+  area                   AreaComum @relation(fields: [area_comum_id], references: [id], onDelete: Restrict)
+  reserva_morador_id     Int
+  morador_nome           String?   @db.VarChar(160)
+  reserva_data_reserva   String    @db.Char(10)
+  reserva_horario_inicio String    @db.Char(5)
+  reserva_horario_fim    String    @db.Char(5)
+  reserva_tipo           String    @default("PENDENTE") @db.VarChar(16)
+  reserva_status         Int       @default(1) @db.TinyInt
+
+  @@index([area_comum_id, reserva_data_reserva, reserva_status])
+  @@index([reserva_morador_id])
+  @@map("reserva")
+}
+
+model Ocorrencia {
+  id                         Int          @id @default(autoincrement())
+  ocorrencia_morador_id      Int
+  morador_nome               String?      @db.VarChar(160)
+  ocorrencia_titulo          String       @db.VarChar(255)
+  ocorrencia_descricao       String       @db.Text
+  ocorrencia_data_ocorrencia DateTime     @default(now()) @db.DateTime(3)
+  ocorrencia_tipo            String       @default("ABERTA") @db.VarChar(16)
+  ocorrencia_status          Int          @default(1) @db.TinyInt
+  manutencoes                Manutencao[]
+
+  @@index([ocorrencia_morador_id])
+  @@map("ocorrencia")
+}
+
+model Manutencao {
+  id                          Int        @id @default(autoincrement())
+  ocorrencia_id               Int
+  ocorrencia                  Ocorrencia @relation(fields: [ocorrencia_id], references: [id], onDelete: Restrict)
+  manutencao_descricao        String     @db.Text
+  manutencao_responsavel      String     @db.VarChar(255)
+  manutencao_data_solicitacao String     @db.Char(10)
+  manutencao_data_conclusao   String?    @db.Char(10)
+  manutencao_tipo             String     @default("PENDENTE") @db.VarChar(16)
+  manutencao_status           Int        @default(1) @db.TinyInt
+
+  @@index([ocorrencia_id])
+  @@map("manutencao")
+}
+
+model Aviso {
+  id                     Int      @id @default(autoincrement())
+  avisos_titulo          String   @db.VarChar(255)
+  avisos_mensagem        String   @db.Text
+  avisos_data_publicacao DateTime @default(now()) @db.DateTime(3)
+  avisos_data_expiracao  String?  @db.Char(10)
+  avisos_status          Int      @default(1) @db.TinyInt
+
+  @@index([avisos_status, avisos_data_expiracao])
+  @@map("avisos")
+}

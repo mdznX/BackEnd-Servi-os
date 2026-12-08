@@ -1,0 +1,34 @@
+{
+  "name": "proptech-ms-servicos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API de Serviços do condomínio PropTech",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "start:prod": "node dist/main.js",
+    "db:migrate": "prisma migrate deploy",
+    "test": "npm run build && node --env-file-if-exists=.env.teste --test test/servicos.e2e.cjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "^10.4.20",
+    "@nestjs/core": "^10.4.20",
+    "@nestjs/platform-express": "^10.4.20",
+    "@nestjs/swagger": "^7.4.2",
+    "@prisma/client": "6.19.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "jsonwebtoken": "^9.0.2",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "prisma": "6.19.0"
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^22.0.0",
+    "typescript": "~5.8.3"
+  }
+}

@@ -1,0 +1,17 @@
+# Compose 2.20+. Use junto com docker-compose.yml para desenvolvimento com contêineres.
+# O arquivo backend/servicos/.env configura MySQL e JWT_SECRET no projeto incluído.
+include:
+  - ./backend/servicos/docker-compose.yml
+
+services:
+  frontend:
+    build:
+      args:
+        API_PROXY_TARGET: ${CONTAINER_MORADOR_TARGET:-http://host.docker.internal:7522}
+        FINANCEIRO_PROXY_TARGET: ${CONTAINER_FINANCEIRO_TARGET:-http://host.docker.internal:7523}
+        SERVICOS_PROXY_TARGET: http://api:7524
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      api:
+        condition: service_healthy
