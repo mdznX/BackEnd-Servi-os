@@ -1,0 +1,13 @@
+services:
+  api:
+    container_name: proptech-servicos-api
+    build: .
+    environment:
+      # Valores fornecidos pelo Infisical (produção) ou .env (desenvolvimento local).
+      DATABASE_URL: ${DATABASE_URL:?Defina DATABASE_URL via Infisical (.env local)}
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET via Infisical (.env local)}
+      PORT: ${PORT:-7524}
+      API_PREFIX: ${API_PREFIX:-}
+      SWAGGER_ENABLED: ${SWAGGER_ENABLED:-0}
+    ports:
+      - "${API_HOST_PORT:-7524}:7524"
